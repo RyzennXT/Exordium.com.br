@@ -1,0 +1,318 @@
+<!DOCTYPE html>    
+<html lang="pt-br">    
+<head>    
+    
+<meta charset="UTF-8">    
+<meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    
+<title>Exordium</title>    
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700;1,900&display=swap" rel="stylesheet">
+
+<style>    
+    
+*{    
+margin:0;    
+padding:0;    
+box-sizing:border-box;    
+}    
+    
+body{    
+font-family:Arial, Helvetica, sans-serif;    
+color:#e5e7eb;    
+background: radial-gradient(circle at top, #111827, #050508 80%);    
+overflow-x:hidden;    
+animation: fadeIn 0.8s ease;
+}    
+
+@keyframes fadeIn{
+from{opacity:0; transform: translateY(20px);}
+to{opacity:1; transform: translateY(0);}
+}
+
+header{    
+background:#050508;    
+padding:25px;    
+text-align:center;    
+border-bottom:1px solid #6d28d9;    
+}    
+    
+.logo{    
+font-size:48px;    
+font-weight:900;    
+letter-spacing:2px;    
+}    
+    
+.titulo{    
+font-family:'Playfair Display', serif;
+font-style: italic;
+font-weight:900;
+letter-spacing:1px;
+color:#e5e7eb;
+text-shadow:none;
+}    
+    
+nav{    
+margin-top:15px;    
+}    
+    
+nav button{    
+background:none;    
+border:none;    
+color:#e5e7eb;    
+font-size:16px;    
+font-weight:bold;    
+margin:0 10px;    
+cursor:pointer;    
+position:relative;
+}    
+    
+nav button::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-5px;
+width:0%;
+height:2px;
+background:#8b5cf6;
+transition:0.3s;
+}
+
+nav button:hover::after{
+width:100%;
+}
+
+nav button.ativo{
+color:#8b5cf6;
+}
+
+.container{    
+max-width:900px;    
+margin:auto;    
+padding:40px 20px;    
+text-align:center;    
+position:relative;
+min-height:320px;
+}    
+    
+.card{    
+background:#0f172a;    
+padding:35px;    
+border-radius:14px;    
+border:1px solid #6d28d9;    
+box-shadow:0 0 20px rgba(109,40,217,0.2);    
+margin-bottom:30px;    
+transition:0.3s;
+}    
+    
+.card:hover{
+transform: scale(1.02);
+box-shadow:0 0 30px rgba(139,92,246,0.4);
+}
+
+.card h2{    
+color:#8b5cf6;    
+margin-bottom:15px;    
+}    
+    
+.discord-btn{    
+display:inline-flex;    
+align-items:center;    
+gap:10px;    
+margin-top:25px;    
+padding:14px 28px;    
+background: linear-gradient(135deg, #5865f2, #6d28d9);
+border-radius:10px;    
+font-weight:bold;    
+text-decoration:none;    
+color:white;    
+transition:0.25s;    
+box-shadow:0 0 15px rgba(88,101,242,0.5);    
+}    
+    
+.discord-btn:hover{    
+transform:scale(1.08);    
+box-shadow:0 0 30px rgba(88,101,242,0.8);    
+}    
+    
+.section{    
+position:absolute;
+width:100%;
+left:0;
+top:0;
+
+opacity:0;
+transform: translateY(25px) scale(0.98);
+pointer-events:none;
+
+z-index:0;
+
+transition: opacity 0.35s ease, transform 0.35s ease;
+}    
+    
+.section.active{    
+opacity:1;
+transform: translateY(0) scale(1);
+pointer-events:auto;
+z-index:10;
+}    
+    
+.lock-circle{    
+width:110px;    
+height:110px;    
+margin:0 auto 15px auto;    
+border-radius:50%;    
+display:flex;    
+align-items:center;    
+justify-content:center;    
+border:2px solid #6d28d9;    
+box-shadow:    
+0 0 10px rgba(139,92,246,0.6),    
+0 0 20px rgba(139,92,246,0.3);    
+}    
+    
+.lock{    
+font-size:40px;    
+}    
+    
+.recruit-open{    
+color:#22c55e;    
+font-size:26px;    
+font-weight:bold;    
+margin-top:10px;    
+}    
+    
+.status-box{    
+font-size:22px;    
+font-weight:bold;    
+color:#8b5cf6;    
+margin-top:15px;    
+}    
+    
+.lista{
+margin-top:10px;
+line-height:1.8;
+}
+
+.lista strong{
+color:#8b5cf6;
+}
+
+footer{    
+margin-top:40px;    
+padding:20px;    
+text-align:center;    
+color:#6b7280;    
+}    
+    
+</style>    
+    
+<script>    
+function abrir(secao, btn){
+
+document.querySelectorAll(".section").forEach(s=>{
+s.classList.remove("active");
+});
+
+document.querySelectorAll("nav button").forEach(b=>{
+b.classList.remove("ativo");
+});
+
+btn.classList.add("ativo");
+
+document.getElementById(secao).classList.add("active");
+
+}
+</script>    
+    
+</head>    
+    
+<body>    
+    
+<header>    
+<div class="logo">    
+<span class="titulo">Exordium</span>    
+</div>    
+    
+<nav>    
+<button onclick="abrir('home', this)" class="ativo">Apresentação</button>    
+<button onclick="abrir('status', this)">Status do Clã</button>    
+<button onclick="abrir('recrutamento', this)">Recrutamento</button>    
+<button onclick="abrir('aliancas', this)">Alianças</button>    
+<button onclick="abrir('membros', this)">Membros</button>
+</nav>    
+    
+</header>    
+    
+<div class="container">    
+    
+<div id="home" class="section active">    
+<div class="card">    
+<h2>Apresentação</h2>    
+<p>    
+O clã Exordium no início foi fundado como uma forma de reunir nossos colegas em um único clã porém recentemente estamos pensando em abrir vaga para outras pessoas entrar.
+
+Nele você pode encontrar desde pessoas que gostam e sabem jogar PVP até pessoas que gostam e sabem construir. Para entrar é recomendado que saiba o básico de PVP ou construção.
+
+ Para mais informações acesse as outras abas nelas você pode ter desde informações sobre o recrutamento o alianças até informações dos membros do clã. 
+ caso o link discord nao funcionar use este
+ https://discord.gg/uQmZbmnKH
+</p>    
+    
+<a class="discord-btn" href="https://discord.gg/uQmZbmnKH" target="_blank">    
+💬 Entrar no Discord    
+</a>    
+</div>    
+</div>    
+    
+<div id="status" class="section">    
+<div class="card">    
+<h2>Status do Clã</h2>    
+<div class="status-box">CLÃ ATIVO</div>    
+<p> Devido à contribuição dos membros o clã Exordium esta ativo diariamente.</p>    
+</div>    
+</div>    
+    
+<div id="recrutamento" class="section">    
+<div class="card">    
+<div class="lock-circle">    
+<div class="lock">🔓</div>    
+</div>    
+<div class="recruit-open">RECRUTAMENTO ABERTO</div>    
+<p>Diferente de outros clãs além do nosso recrutamento ser pelo discord ele é baseado em formulário e não em pagamento caso tenha interesse em entrar ou preencher o formulário clique na aba discord.</p>    
+</div>    
+</div>    
+    
+<div id="aliancas" class="section">        
+<div class="card">        
+<h2>Alianças</h2>        
+<div class="lista">    
+<div style="margin-bottom:20px; padding:15px; border:1px solid #6d28d9; border-radius:10px;">
+<p><strong>Clã:</strong> KnightX</p>    
+<p><strong>Tag:</strong> KTX</p>    
+<p><strong>Líder:</strong> DizzyGraph</p>    
+</div>
+</div>    
+</div>        
+</div>    
+    
+<div id="membros" class="section">    
+<div class="card">    
+<h2>Membros</h2>    
+<div class="lista">
+<p>• RyzennXTheFirst(Dono)</p>
+<p>• ppoos(sub)</p>
+<p>• Luruskaa(YT)</p>
+<p>• zHeroxzzkk(YT)</p>
+</div>    
+</div>    
+</div>    
+    
+</div>    
+    
+<footer>    
+Exordium © 2026    
+</footer>    
+    
+</body>    
+</html>
